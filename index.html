@@ -113,7 +113,7 @@ h1,h2,h3{font:400 10vw/1 "Sole Cut",Impact,sans-serif}
 .crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px var(--gap);margin-top:clamp(18px,2.4vw,34px)}
 .crew figcaption{margin-top:8px}.crew figcaption b{font-size:17px;margin:0}
 .crew p{align-self:start;color:var(--steel);padding-left:6px}
-.line{margin-top:clamp(34px,4vw,60px)}
+.lu{margin-top:clamp(34px,4vw,60px)}.lap{display:none}.abc div+div{margin-top:var(--gap)}.none dl div{display:contents}
 .try{margin-top:clamp(40px,6vw,90px)}
 .phone{display:block;max-width:300px;margin:0 auto;border:3px solid #3a3a3a;border-radius:30px;overflow:hidden}
 .phone video{display:block;width:100%}
@@ -154,23 +154,58 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 dialog img{width:auto;max-width:100vw;max-height:calc(100dvh - 60px);margin:auto}
 dialog button{display:block;width:100%;min-height:54px;font-weight:700;background:var(--yellow);color:#000}
 @media(min-width:860px){
+ .part{padding-top:clamp(80px,8.5vw,160px)}
+ [id^=d]{scroll-margin-top:calc(80px - clamp(80px,8.5vw,160px))}
+ /* opening */
+ .open{min-height:calc(100svh - 56px);display:flex;flex-direction:column}
  .open h1{display:grid;grid-template-columns:minmax(0,449fr) minmax(0,526fr);gap:3vw;align-items:end}.ln+.ln{margin:0}
- .wall{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.wall a{font-size:14px}.ty{font-size:3.6vw}
- .pair{grid-template-columns:1fr 1fr}.crew{grid-template-columns:repeat(3,minmax(0,1fr))}.crew p{grid-column:1/-1;max-width:46ch;padding:0}
- .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.line figure{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:clamp(24px,4vw,60px);align-items:end}
- .cuts{grid-template-columns:1fr 1fr}.phone{margin:0;max-width:360px}
- .hero{height:calc(100svh - 94px)}.hero video{object-position:50% 23%}
- .play{grid-template-columns:minmax(0,60fr) minmax(0,40fr);grid-template-rows:1fr auto}
- .plate{grid-area:1/1/3/2}.play .head{grid-area:1/2;align-content:start;margin:0}.ctrl{grid-area:2/2}
- .who button{grid-template-columns:clamp(62px,6vw,96px) minmax(0,1fr)}.who .face{width:clamp(62px,6vw,96px);height:clamp(62px,6vw,96px)}.who .nm{font-size:clamp(19px,2vw,38px)}
- .two{grid-template-columns:1fr 1fr}.two.img{grid-template-columns:5fr 6fr}
- .wrong{grid-template-columns:5fr 3.4fr 4.2fr;align-items:end}
- .strip{grid-template-columns:repeat(8,1fr)}
- .took{grid-template-columns:1fr 1fr;gap:54px 70px}
- .set{grid-template-columns:repeat(3,1fr)}
- .act h3{font-size:clamp(34px,4.1vw,84px)}.act .in p{font-size:clamp(19px,2vw,38px);max-width:24em}.act .btn{width:max-content;justify-content:center;font-size:18px;padding:0 28px;flex:none}
- .bio{font-size:clamp(19px,2vw,36px);max-width:none;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px)}
- .act .in{grid-template-columns:38fr 62fr}.act:nth-of-type(even) .in{grid-template-columns:62fr 38fr}
+ .why{font-size:clamp(19px,1.65vw,32px)}
+ .wall{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:auto;padding:28px 0 34px}.wall a{font-size:14px}.ty{font-size:3.6vw}
+ .wall img,.ty{transition:transform .18s}.wall a:hover img,.wall a:hover .ty{transform:translateY(-8px)}.wall a:hover{color:var(--white)}
+ /* idea */
+ .idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(30px,5vw,100px);align-items:center}
+ .idea .ih{grid-row:1/3}.idea .say2{margin:0;font-size:clamp(26px,2.9vw,58px)}.idea .copy{margin:0;font-size:clamp(17px,1.35vw,24px)}
+ /* teaser, main: heading, then two posters with their captions beside them */
+ .stage .pair{--ph:clamp(300px,calc(100svh - 124px - 16vw),38vw);grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,60px);margin-top:22px}
+ .stage figure{display:grid;grid-template-columns:calc(var(--ph)*.8) minmax(0,1fr);grid-template-rows:1fr auto;gap:16px clamp(16px,1.6vw,32px)}
+ .stage figure>button[data-p],.stage figure>video{grid-area:1/1/3/2;width:100%;height:var(--ph);object-fit:cover}.stage figure img{width:100%;height:100%;object-fit:cover}
+ .stage figcaption{grid-area:1/2;align-self:end;margin:0;font-size:clamp(15px,1.2vw,22px);line-height:1.45}.stage figcaption b{font-size:clamp(20px,1.7vw,32px);margin-bottom:8px}
+ .stage figure>button[data-p]~figcaption{grid-area:1/2/3/3}
+ .stage .vs{grid-area:2/2;width:100%;padding:0 10px}
+ .stage>.copy{max-width:80ch;margin-top:26px}
+ /* crew and lineup on one row */
+ .crewp{--lw:min(calc((100svh - 130px - 16vw)*.8),24.5vw);display:grid;grid-template-columns:repeat(3,calc(var(--lw)/1.12)) var(--lw);justify-content:space-between;gap:20px 0;align-items:end}
+ .crewp h2{grid-column:1/-1}.crewp .crew,.crewp .lu{display:contents}
+ .crewp .lu figure{grid-area:2/4/4/5;align-self:start}.crewp .crew figure{grid-row:2;align-self:start}
+ .crewp .crew p{grid-area:3/1/4/4;max-width:44ch;padding:0;font-size:clamp(17px,1.35vw,24px);align-self:start}.crewp .lu figcaption{font-size:16px}
+ .part figure button[data-p]{overflow:hidden}.part figure button[data-p] img{transition:transform .3s}.part figure button[data-p]:hover img{transform:scale(1.025)}
+ /* typeface */
+ .type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px clamp(30px,5vw,100px)}
+ .type .ih{grid-area:1/1}.type .two{display:contents}.type .two .copy{grid-area:2/1}.type .two figure{grid-area:2/2;align-self:end}.type .copy{font-size:clamp(18px,1.65vw,32px);line-height:1.4}
+ .abc div+div{margin:0}
+ .type .try{grid-area:1/2;margin:0}.type .abc{grid-area:3/1/4/3;margin:6px 0 0;display:grid;grid-template-columns:minmax(0,13.4fr) minmax(0,14.2fr) minmax(0,9.6fr);gap:1.6vw;align-items:end}
+ /* event page preview */
+ .linkp .two{grid-template-columns:minmax(0,calc((100svh - 165px - 16vw)*1.778)) calc(clamp(300px,calc(100svh - 150px - 16vw),40vw)/2) minmax(240px,1fr);gap:clamp(20px,2.4vw,48px);align-items:end;margin-top:26px}
+ .lap{display:block;border:3px solid #3a3a3a}.lap img{display:block;width:100%}.phone{margin:0;max-width:none;width:100%;border-radius:26px}.linkp .copy{font-size:clamp(17px,1.35vw,24px)}
+ .part.end{padding-bottom:clamp(70px,8vw,140px)}
+ .flip{height:clamp(200px,24vw,420px)}
+ /* event */
+ .hero{height:calc(100svh - 94px);background:#000 url(a/yana_cold.webp) 50% 40%/cover}
+ .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(5px)}
+ .hero video{inset:0 auto auto 50%;transform:translateX(-50%);height:106%;width:auto;aspect-ratio:4/5;object-position:50% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+ .say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,4vw,80px);align-items:end;padding-top:clamp(70px,8vw,150px);padding-bottom:clamp(60px,7vw,130px)}
+ .bio{margin:0;padding:0;font-size:clamp(18px,1.55vw,30px);max-width:34em}
+ .play{--pl:min(56vw,calc(100svh - 150px));grid-template-columns:var(--pl) minmax(0,1fr);grid-template-rows:1fr auto;gap:8px clamp(28px,4vw,80px)}
+ .plate{grid-area:1/1/3/2}.play .head{grid-area:1/2;align-content:start;margin:0}.ctrl{grid-area:2/2}.play .copy{font-size:clamp(18px,1.55vw,28px)}
+ .who button{grid-template-columns:clamp(62px,6.4vw,118px) minmax(0,1fr)}.who .face{width:clamp(62px,6.4vw,118px);height:clamp(62px,6.4vw,118px)}.who{container-type:inline-size}.who .nm{font-size:min(4.5cqw,42px);padding-left:12px}.rings button{font-size:18px;padding:16px 4px 18px}
+ .act{--bh:min(72svh,52vw);display:grid;grid-template-columns:calc(var(--bh)*.588) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(28px,4vw,80px)}
+ .act+.act{margin-top:clamp(80px,8vw,150px)}
+ .act .in{display:contents}.act .boot,.act:nth-of-type(even) .boot{grid-area:1/1/3/2;order:0;height:var(--bh);width:100%;max-width:none}
+ .act .nmb{grid-area:1/2}.act .nmb.heu{max-width:calc((100svh - 290px)*1.5)}.act .in>div{grid-area:2/2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:18px clamp(20px,3vw,60px);padding:0;align-content:start}
+ .act:nth-of-type(even){grid-template-columns:minmax(0,1fr) calc(var(--bh)*.588)}.act:nth-of-type(even) .boot{grid-area:1/2/3/3}.act:nth-of-type(even) .nmb,.act:nth-of-type(even) .in>div{grid-column:1}
+ .act h3{font-size:clamp(24px,2.5vw,50px);grid-row:1/3}.act .in p{margin:0;font-size:clamp(17px,1.45vw,28px);max-width:none}.act .btn{margin:0;justify-self:start;align-self:start}
+ .none{padding:clamp(80px,9vw,160px) var(--pad)}
+ .none dl{grid-template-columns:auto auto auto auto;justify-content:space-between;gap:24px;margin-top:clamp(24px,2.6vw,50px)}.none dl div{display:block}.none dt{font-size:17px;margin-bottom:6px}.none dd{font-size:clamp(22px,2.35vw,48px)}
 }
 @media(max-width:400px){.bar .me{font-size:16px}.bar nav a{font-size:14px}.bar nav{gap:12px}}
 </style>
@@ -191,13 +226,13 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
     <ol class="wall"><li><a href="#d1"><img src="a/t_teaser.webp" alt=""><span>Teaser poster</span></a></li><li><a href="#d2"><img src="a/t_teaserloop.webp" alt=""><span>Teaser loop</span></a></li><li><a href="#d3"><img src="a/t_main.webp" alt=""><span>Main poster</span></a></li><li><a href="#d4"><img src="a/t_mainloop.webp" alt=""><span>Main poster loop</span></a></li><li><a href="#d5"><img src="a/t_heu.webp" alt=""><span>HEU poster</span></a></li><li><a href="#d5"><img src="a/t_popu.webp" alt=""><span>PØPU poster</span></a></li><li><a href="#d5"><img src="a/t_fizch.webp" alt=""><span>FIZCH poster</span></a></li><li><a href="#d8"><img src="a/t_lineup.webp" alt=""><span>Lineup poster</span></a></li><li><a href="#d9"><span class="ty" aria-hidden="true">SO<br>LE</span><span>Typeface</span></a></li><li><a href="#d10"><img src="a/t_event.webp" alt=""><span>Event page</span></a></li></ol>
   </section>
 
-  <section class="part">
-    <h2 class="fit">The idea</h2>
+  <section class="part idea">
+    <div class="ih"><h2 class="fit">The idea</h2></div>
     <div class="say2"><p>YANAMASTE danced for eight years in a Georgian national ensemble.</p><p>Hardgroove techno is sixteen steps on a loop.</p><p>So his footwork becomes the drum pattern, hammered into a steel plate.</p></div>
     <div class="copy"><p>That one idea runs through all ten designs. The posts below come in the order people would see them.</p></div>
   </section>
 
-  <section class="part" id="d1">
+  <section class="part stage" id="d1">
     <h2 class="fit">First his feet</h2>
     <div class="pair">
       <figure><button data-p="teaser" aria-label="Enlarge the Teaser poster"><img src="a/p_teaser.webp" alt="Teaser poster: a ring of glowing boot prints in steel over the name YANAMASTE" loading="lazy"></button><figcaption><b>1. Teaser poster</b>Goes up first. A name, a year and a ring of footprints. Read it clockwise and it's a working drum pattern: full boots are the kick, toes are the toms and hats.</figcaption></figure>
@@ -205,16 +240,15 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
     </div>
   </section>
 
-  <section class="part" id="d3">
+  <section class="part stage" id="d3">
     <h2 class="fit">Then his face</h2>
     <div class="pair">
       <figure><button data-p="main" aria-label="Enlarge the Main poster"><img src="a/p_main.webp" alt="Main poster: YANAMASTE hammered into steel, one side of his face still glowing" loading="lazy"></button><figcaption><b>3. Main poster</b>The announcement. He danced on the steel, now he's hammered into it. One side is red because it was hit last and hasn't cooled.</figcaption></figure>
       <figure id="d4"><video data-v src="a/main.mp4" poster="a/p_main.webp" muted loop playsinline preload="metadata" aria-label="Main poster loop"></video><button class="btn vs" aria-pressed="false">Turn sound on</button><figcaption><b>4. Main poster loop</b>Eight kicks, eight blows, and he's there. Then he stops following the beat and just smoulders like the end of a cigarette.</figcaption></figure>
     </div>
-    <div class="copy"><p>Hammered metal portraits are a Georgian tradition too. <a href="https://art.gov.ge/en/?p=13036" target="_blank" rel="noopener">Irakli Ochiauri</a> brought it back in the 1950s after it had died out.</p></div>
   </section>
 
-  <section class="part" id="d5">
+  <section class="part crewp" id="d5">
     <h2 class="fit">Then the crew</h2>
     <div class="crew">
       <figure><button data-p="heu" aria-label="Enlarge the HEU"><img src="a/p_heu.webp" alt="Support poster: HEU in dark glasses, her hair glowing hot" loading="lazy"></button><figcaption><b>5. HEU</b></figcaption></figure>
@@ -222,22 +256,23 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
       <figure><button data-p="fizch" aria-label="Enlarge the FIZCH"><img src="a/p_fizch.webp" alt="Support poster: FIZCH looking down" loading="lazy"></button><figcaption><b>7. FIZCH</b></figcaption></figure>
       <p>Three Vantek residents. Same plate, same light, but each one gets their own footprints and their own place to burn.</p>
     </div>
-    <div class="line" id="d8"><figure><button data-p="lineup" aria-label="Enlarge the Lineup poster"><img src="a/p_lineup.webp" alt="Lineup poster: YANAMASTE above HEU, PØPU and FIZCH" loading="lazy"></button><figcaption><b>8. Lineup poster</b>Everyone on one plate, with the headliner still the biggest thing on it. This is the one that gets reposted.</figcaption></figure></div>
+    <div class="lu" id="d8"><figure><button data-p="lineup" aria-label="Enlarge the Lineup poster"><img src="a/p_lineup.webp" alt="Lineup poster: YANAMASTE above HEU, PØPU and FIZCH" loading="lazy"></button><figcaption><b>8. Lineup poster</b>Everyone on one plate, with the headliner still the biggest thing on it. This is the one that gets reposted.</figcaption></figure></div>
   </section>
 
   <section class="part type" id="d9">
-    <h2 class="fit">One typeface</h2>
+    <div class="ih"><h2 class="fit">One typeface</h2></div>
     <div class="two">
       <div class="copy"><p><strong>9. Sole Cut, a typeface.</strong> The first version used a free font anyone could have typed. So I had the lettering redrawn from the boot print: round at the toe, flat at the heel, and one gap running through every word like the arch of a foot.</p><p>It started as four DJ names. Now it's a full alphabet, and it sets every big headline here.</p></div>
       <figure><img src="a/old.webp" alt="The old lettering: YANAMASTE in a distressed condensed sans" loading="lazy"><figcaption>Before</figcaption></figure>
     </div>
     <div class="try"><label for="try">Type your own name</label><input id="try" value="Vantek" maxlength="14" autocomplete="off" spellcheck="false"></div>
-    <div class="abc" aria-hidden="true"><span class="fit">ABCDEFGHIJKLM</span><span class="fit">NOPQRSTUVWXYZØ</span><span class="fit">0123456789</span></div>
+    <div class="abc" aria-hidden="true"><div><span class="fit">ABCDEFGHIJKLM</span></div><div><span class="fit">NOPQRSTUVWXYZØ</span></div><div><span class="fit">0123456789</span></div></div>
   </section>
 
-  <section class="part end" id="d10">
+  <section class="part end linkp" id="d10">
     <h2 class="fit">Then the link</h2>
     <div class="two img">
+      <a class="lap" href="#event" tabindex="-1" aria-hidden="true"><img src="a/event_d.webp" alt="" loading="lazy"></a>
       <a class="phone" href="#event" aria-label="Open the event page"><video data-v src="a/event.mp4" poster="a/event.webp" muted loop playsinline preload="metadata" aria-label="Scrolling through the event page on a phone"></video></a>
       <div class="copy"><p><strong>10. Event page.</strong> Where every post points. The portrait gets hammered in behind the name, each artist has a footprint, and the steel plate is a drum machine you can play.</p><p>Every headline show could have one of these.</p><a class="btn" href="#event">Open the event page</a></div>
     </div>
@@ -256,8 +291,7 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
   </section>
 
   <section class="lines say">
-    <h2 class="fit">Straight from</h2>
-    <h2 class="fit">Tbilisi</h2>
+    <div class="big"><h2 class="fit">Straight from</h2><h2 class="fit">Tbilisi</h2></div>
     <div class="bio">
       <p>YANAMASTE lands in Vancouver with the sound he's been building at KHIDI since 2017.</p>
       <p>He makes his tracks from nothing on modular synths. A clean, heavy 909 kick, raw percussion, and hypnotic sequences that lock in and don't let go. It's carried him through clubs and festivals across Europe. Now he's bringing it to Vantek.</p>
@@ -278,14 +312,14 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
     <span class="fit plain thin">With three Vantek residents</span>
   </section>
   <div>
-  <section class="act"><h2 class="fit">Heu</h2><div class="in"><img class="boot" src="a/f_heu.webp" alt="HEU in dark glasses, hammered into steel, her hair glowing hot" loading="lazy"><div><h3>Techno, bounce, hard dance</h3><p>Vancouver's own. HEU plays it fast and hard with a bounce underneath, and keeps the energy up from her first track to her last.</p><button class="btn line" data-p="heu">See the poster</button></div></div></section>
-  <section class="act"><h2 class="fit">Pøpu</h2><div class="in"><img class="boot" src="a/f_popu.webp" alt="PØPU facing the camera, hammered into steel" loading="lazy"><div><h3>Hard, mental, hypnotic</h3><p>Madrid-born and shaped by its clubs. PØPU takes it deep, rolling grooves over heavy kicks that won't let the floor stop. He's also half of JP-91 and co-founded FOG.</p><button class="btn line" data-p="popu">See the poster</button></div></div></section>
-  <section class="act"><h2 class="fit">Fizch</h2><div class="in"><img class="boot" src="a/f_fizch.webp" alt="FIZCH looking down, hammered into steel" loading="lazy"><div><h3>Driving, deep, hypnotic</h3><p>Colombia to Vancouver. Eleven years in, FIZCH has gone from hard techno to something deeper, all drive and groove with no let-up. He helps run Vantek Records too.</p><button class="btn line" data-p="fizch">See the poster</button></div></div></section>
+  <section class="act"><div class="nmb heu"><h2 class="fit">Heu</h2></div><div class="in"><img class="boot" src="a/f_heu.webp" alt="HEU in dark glasses, hammered into steel, her hair glowing hot" loading="lazy"><div><h3>Techno, bounce, hard dance</h3><p>Vancouver's own. HEU plays it fast and hard with a bounce underneath, and keeps the energy up from her first track to her last.</p><button class="btn line" data-p="heu">See the poster</button></div></div></section>
+  <section class="act"><div class="nmb"><h2 class="fit">Pøpu</h2></div><div class="in"><img class="boot" src="a/f_popu.webp" alt="PØPU facing the camera, hammered into steel" loading="lazy"><div><h3>Hard, mental, hypnotic</h3><p>Madrid-born and shaped by its clubs. PØPU takes it deep, rolling grooves over heavy kicks that won't let the floor stop. He's also half of JP-91 and co-founded FOG.</p><button class="btn line" data-p="popu">See the poster</button></div></div></section>
+  <section class="act"><div class="nmb"><h2 class="fit">Fizch</h2></div><div class="in"><img class="boot" src="a/f_fizch.webp" alt="FIZCH looking down, hammered into steel" loading="lazy"><div><h3>Driving, deep, hypnotic</h3><p>Colombia to Vancouver. Eleven years in, FIZCH has gone from hard techno to something deeper, all drive and groove with no let-up. He helps run Vantek Records too.</p><button class="btn line" data-p="fizch">See the poster</button></div></div></section>
   </div>
 
   <section class="none">
     <h2 class="fit">No details</h2>
-    <dl><dt>Date</dt><dd>To be announced</dd><dt>Doors</dt><dd>Late</dd><dt>Where</dt><dd>Secret location</dd><dt>Tickets</dt><dd>None. It's a concept.</dd></dl>
+    <dl><div><dt>Date</dt><dd>To be announced</dd></div><div><dt>Doors</dt><dd>Late</dd></div><div><dt>Where</dt><dd>Secret location</dd></div><div><dt>Tickets</dt><dd>None. It's a concept.</dd></div></dl>
   </section>
   <a class="slab" href="#home"><span class="fit plain">That was one design out of ten.</span><span class="fit" style="font-family:'Sole Cut'">See the other nine</span></a>
 </main>
@@ -318,7 +352,7 @@ function route(first){
   document.title=ev?'YANAMASTE, a concept event page by Graphics by Saif':'Graphics by Saif, graphic design portfolio';
   if(ev){if(!still)hv.play().catch(()=>{})}else{stop();hv.pause()}
   $$('video[data-v]').forEach(v=>v.hush&&v.hush());fit();
-  const t=!ev&&/^d\d+$/.test(id)&&document.getElementById(id);if(t)t.scrollIntoView();else if(first!==true||was===ev)scrollTo(0,0);
+  const t=!ev&&/^d\d+$/.test(id)&&document.getElementById(id);if(t)(innerWidth>859&&t.closest('.part')||t).scrollIntoView();else if(first!==true||was===ev)scrollTo(0,0);
 }
 const hv=$('#hv');if(still)hv.pause()
 $('#snd').onclick=()=>{hv.muted=!hv.muted;if(!hv.muted){stop();hv.play()}$('#snd').textContent=hv.muted?'Turn sound on':'Turn sound off';$('#snd').setAttribute('aria-pressed',!hv.muted)};
