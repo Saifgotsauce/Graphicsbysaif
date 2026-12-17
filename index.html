@@ -48,16 +48,31 @@ h1,h2,h3{font:400 10vw/1 "Sole Cut",Impact,sans-serif}
 .hero .sound{position:absolute;z-index:2;right:var(--pad);top:var(--pad)}
 .say{padding-top:clamp(44px,7vw,110px);padding-bottom:clamp(18px,3vw,44px)}
 .say p{max-width:30em;margin-bottom:clamp(22px,3vw,40px);font-size:clamp(20px,2.3vw,34px);line-height:1.32;font-weight:500}
-.play{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,56px);padding:0 var(--pad)}
+.play{display:grid;grid-template-columns:minmax(0,1fr);gap:8px clamp(22px,4vw,56px);padding:0 var(--pad)}
+.play .head{display:grid;gap:18px;margin-bottom:18px}
 .plate{position:relative;touch-action:manipulation}
 .plate canvas{aspect-ratio:1;cursor:pointer;background:#111}
-.side{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
-.who{display:grid;gap:8px;width:100%}
-.who button{font:400 clamp(34px,10.5vw,64px)/1 "Sole Cut",Impact,sans-serif;text-align:left;color:#4b4b4b;width:max-content;max-width:100%}
-.who button[aria-pressed=true]{color:var(--yellow)}
-.rings{display:flex;flex-wrap:wrap;gap:6px 22px}
-.rings button{min-height:44px;font-weight:600;color:var(--white);border-bottom:2px solid var(--yellow)}
-.rings button[aria-pressed=false]{color:#777;border-color:transparent;text-decoration:line-through}
+.ctrl{display:grid;gap:8px;align-content:start}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.who button{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;text-align:left;background:#1b1b1b;color:var(--white);overflow:hidden;transition:background .12s}
+.who .face{position:relative;display:block;width:62px;height:62px}
+.who .face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.6)}
+.who .face svg{position:absolute;inset:0;margin:auto;width:24px;height:24px;fill:#fff}
+.who .nm{padding:0 5px 0 9px;font:400 clamp(15px,4.8vw,27px)/1 "Sole Cut",Impact,sans-serif;white-space:nowrap}
+.who .bars{display:none}
+.who button[aria-pressed=true]{background:var(--yellow);color:var(--black)}
+.who button[aria-pressed=true] img{filter:brightness(.62)}
+.play.on .who button[aria-pressed=true] .tri{display:none}.play.on .who button[aria-pressed=true] .bars{display:block}
+.bars rect{transform-origin:50% 100%;transform-box:fill-box;animation:bar .408s ease-in-out infinite alternate}.bars rect:nth-child(2){animation-duration:.306s}.bars rect:nth-child(3){animation-duration:.51s}
+@keyframes bar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rings button{display:grid;justify-items:center;gap:9px;padding:12px 4px 13px;background:#1b1b1b;color:var(--white);font-weight:600;font-size:15.5px;line-height:1}
+.sw{display:block;position:relative;width:46px;height:26px;border-radius:13px;background:var(--yellow);transition:background .14s}
+.sw::after{content:"";position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:var(--black);transition:left .14s,background .14s}
+.rings button[aria-checked=false]{color:#9a9a9a}
+.rings button[aria-checked=false] .sw{background:#4a4a4a}.rings button[aria-checked=false] .sw::after{left:3px;background:#c9c9c9}
+@media(hover:hover){.who button[aria-pressed=false]:hover,.rings button:hover{background:#2b2b2b}}
+@media(prefers-reduced-motion:reduce){.bars rect{animation:none}}
 .act{padding:0 var(--pad)}
 .act+.act{margin-top:clamp(70px,11vw,170px)}
 .act .in{display:grid;grid-template-columns:56fr 44fr;gap:clamp(16px,4vw,70px);align-items:end;margin-top:var(--gap)}
@@ -142,8 +157,9 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
  .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.line figure{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:clamp(24px,4vw,60px);align-items:end}
  .cuts{grid-template-columns:1fr 1fr}.phone{margin:0;max-width:360px}
  .hero{height:calc(100svh - 94px)}.hero video{object-position:50% 23%}
- .play{grid-template-columns:minmax(0,62fr) minmax(0,38fr);align-items:end}
- .who button{font-size:clamp(40px,4.9vw,92px)}
+ .play{grid-template-columns:minmax(0,60fr) minmax(0,40fr);grid-template-rows:1fr auto}
+ .plate{grid-area:1/1/3/2}.play .head{grid-area:1/2;align-content:start;margin:0}.ctrl{grid-area:2/2}
+ .who button{grid-template-columns:clamp(62px,6vw,96px) minmax(0,1fr)}.who .face{width:clamp(62px,6vw,96px);height:clamp(62px,6vw,96px)}.who .nm{font-size:clamp(19px,2vw,38px)}
  .two{grid-template-columns:1fr 1fr}.two.img{grid-template-columns:5fr 6fr}
  .wrong{grid-template-columns:5fr 3.4fr 4.2fr;align-items:end}
  .strip{grid-template-columns:repeat(8,1fr)}
@@ -242,15 +258,16 @@ dialog button{display:block;width:100%;min-height:54px;font-weight:700;backgroun
   </section>
 
   <section class="play">
-    <div class="plate"><canvas id="cv" width="1000" height="1000" role="img" aria-label="A steel plate stamped with boot prints. Each print is a drum hit that glows when it plays."></canvas><button class="btn" id="go" aria-pressed="false">Play groove</button></div>
-    <div class="side">
+    <div class="head">
       <h2 class="fit" data-fit>Play the plate</h2>
       <p class="copy">Everyone on the bill gets their own groove, stamped into their own plate. Go clockwise from the top. Tap a print to knock it out, tap again to bring it back.</p>
+    </div>
+    <div class="plate"><canvas id="cv" width="1000" height="1000" role="img" aria-label="A steel plate stamped with boot prints. Each print is a drum hit that glows when it plays."></canvas><button class="btn" id="go" aria-pressed="false">Play groove</button></div>
+    <div class="ctrl">
       <div class="who" id="who" role="group" aria-label="Choose a groove"></div>
       <div class="rings" id="rings" role="group" aria-label="Turn drums on or off"></div>
     </div>
   </section>
-
   <section class="lines" style="padding-top:clamp(100px,16vw,230px);padding-bottom:clamp(40px,6vw,90px)">
     <span class="fit plain thin">With three Vantek residents</span>
   </section>
@@ -324,16 +341,17 @@ async function load(n){
 function draw(){const L=P[cur];if(!L)return;cx.globalAlpha=1;cx.drawImage(L.cold,0,0,1000,1000);for(const h of L.hits){const live=h.on&&ring[h.v];if(!live){cx.globalAlpha=.72;cx.fillStyle='#000';cx.fill(h.p)}if(h.heat>.015){cx.globalAlpha=Math.min(1,h.heat*2.1);cx.drawImage(h.red,h.x,h.y);if(h.heat>.3){cx.globalAlpha=Math.min(1,(h.heat-.3)/.55);cx.drawImage(h.spr,h.x,h.y)}}}cx.globalAlpha=1}
 function rest(){const L=P[cur];L.hits.forEach(h=>h.heat=h.on&&ring[h.v]?Math.max(.12,1-((16-h.s)%16)*.075):0);draw()}
 async function pick(n){cur=n;$$('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));await load(n);if(!playing)rest()}
-Object.keys(NAMES).forEach(n=>{const b=document.createElement('button');b.textContent=NAMES[n];b.dataset.n=n;b.onclick=()=>pick(n);$('#who').append(b)});
-Object.keys(RING).forEach(v=>{const b=document.createElement('button');b.textContent=RING[v];b.setAttribute('aria-pressed',true);b.onclick=()=>{ring[v]^=1;b.setAttribute('aria-pressed',!!ring[v]);playing||rest()};$('#rings').append(b)});
+Object.keys(NAMES).forEach(n=>{const b=document.createElement('button');b.dataset.n=n;b.innerHTML=`<span class="face"><img src="${A('a/c_'+n+'.webp')}" alt=""><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="4.5" height="18"/><rect x="9.75" y="3" width="4.5" height="18"/><rect x="16.5" y="3" width="4.5" height="18"/></svg></span><span class="nm">${NAMES[n]}</span>`;b.onclick=async()=>{if(n===cur){playing?stop():start();return}await pick(n);if(!playing)start()};$('#who').append(b)});
+const PAD={};Object.keys(RING).forEach(v=>{const b=PAD[v]=document.createElement('button');b.innerHTML=`${RING[v]}<span class="sw" aria-hidden="true"></span>`;b.setAttribute('role','switch');b.setAttribute('aria-checked',true);b.onclick=()=>{ring[v]^=1;b.setAttribute('aria-checked',!!ring[v]);playing||rest()};$('#rings').append(b)});
+const flash=v=>still||PAD[v].animate([{background:'#7a3413'},{background:'#1b1b1b'}],{duration:240});
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,y=(e.clientY-r.top)/r.height*1000,L=P[cur];if(!L)return;let h=L.hits.find(h=>cx.isPointInPath(h.p,x,y));if(!h){let d=55;L.hits.forEach(k=>{const q=Math.hypot(k.mx-x,k.my-y);if(q<d){d=q;h=k}})}if(!h)return;h.on=!h.on;if(playing){if(!h.on)h.heat=0}else rest()};
 async function audio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();await Promise.all(['kick','tom','rim','hat','bass'].map(async n=>{const b=await(await fetch(A(`a/${n}.wav`))).arrayBuffer();buf[n]=await new Promise((r,j)=>ac.decodeAudioData(b,r,j))}));const c=ac.createDynamicsCompressor();c.threshold.value=-9;c.ratio.value=6;c.connect(ac.destination);ac.out=c}if(ac.state!=='running')await ac.resume()}
 function hit(n,t,g,r=1,pan=0){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=buf[n];s.playbackRate.value=r;v.gain.value=g;s.connect(v);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;v.connect(p);p.connect(ac.out)}else v.connect(ac.out);s.start(t)}
 const TOM={1:1.31,2:1.12,3:.89,5:1.0,6:1.33,7:.84,9:1.19,10:1.12,11:.75,13:1.26,14:1.5,15:.94},BASS={1:.35,2:1,3:.62,5:.35,6:1,7:.55,9:.35,10:1,11:.62,13:.4,14:1,15:.7};
 function tick(){if(!P[cur])return;while(next<ac.currentTime+.12){const s=step%16,t=next+(s%2?.0065:0);queue.push([t,s]);for(const h of P[cur].hits){if(h.s!==s||!h.on||!ring[h.v])continue;if(h.v==='kick')hit('kick',t,.95);if(h.v==='tom')hit('tom',t,.5,TOM[s]||1,s%2?.25:-.25);if(h.v==='rim')hit('rim',t,.2,[.85,1.15,1][s%3],s%4===1?.45:-.45);if(h.v==='ghost')hit('hat',t,.3)}if(ring.kick&&BASS[s])hit('bass',t,.42*BASS[s],{7:2,11:1.19,15:.89}[s]||1);step++;next+=T}}
-let last=0;function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1e3);last=now;const L=P[cur];if(!L)return;L.hits.forEach(h=>h.heat*=Math.exp(-dt/(h.v==='kick'?.6:.5)));while(queue.length&&queue[0][0]<=ac.currentTime){const s=queue.shift()[1];L.hits.forEach(h=>{if(h.s===s&&h.on&&ring[h.v])h.heat=1.15})}draw()}
-async function start(){quiet();$('#go').textContent='Stop';$('#go').setAttribute('aria-pressed',true);playing=true;await audio();await load(cur);if(!playing)return;step=0;queue=[];next=ac.currentTime+.06;P[cur].hits.forEach(h=>h.heat=0);timer=setInterval(tick,25);tick();last=performance.now();raf=requestAnimationFrame(loop)}
-function stop(){if(!playing)return;playing=false;clearInterval(timer);cancelAnimationFrame(raf);$('#go').textContent='Play groove';$('#go').setAttribute('aria-pressed',false);P[cur]&&rest()}
+let last=0;function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1e3);last=now;const L=P[cur];if(!L)return;L.hits.forEach(h=>h.heat*=Math.exp(-dt/(h.v==='kick'?.6:.5)));while(queue.length&&queue[0][0]<=ac.currentTime){const s=queue.shift()[1];const lit=new Set;L.hits.forEach(h=>{if(h.s===s&&h.on&&ring[h.v]){h.heat=1.15;lit.add(h.v)}});lit.forEach(flash)}draw()}
+async function start(){quiet();$('#go').textContent='Stop';$('.play').classList.add('on');$('#go').setAttribute('aria-pressed',true);playing=true;await audio();await load(cur);if(!playing)return;step=0;queue=[];next=ac.currentTime+.06;P[cur].hits.forEach(h=>h.heat=0);timer=setInterval(tick,25);tick();last=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){if(!playing)return;playing=false;clearInterval(timer);cancelAnimationFrame(raf);$('#go').textContent='Play groove';$('.play').classList.remove('on');$('#go').setAttribute('aria-pressed',false);P[cur]&&rest()}
 $('#go').onclick=()=>playing?stop():start();document.addEventListener('visibilitychange',()=>document.hidden&&(stop(),quiet()));
 addEventListener('hashchange',route);pick('yana');route(true);
 </script>
