@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Graphics by Saif</title>
+<meta name="description" content="A concept campaign for YANAMASTE: posters, loops, a typeface and the event page, with how it was made.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 0 170 170'%3E%3Cpath fill='%23ffd21f' d='M46 1C74-2 99 20 99 52C99 76 89 90 87 112L15 112C13 92 1 76 1 50C1 22 20 3 46 1ZM16 122L87 122C89 135 90 144 84 155C78 166 64 169 51 169C37 169 25 166 19 155C14 144 14 135 16 122Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:"Sole Cut";src:url(a/solecut.woff2) format("woff2");font-display:block}
+@font-face{font-family:Archivo;src:url(a/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--black:#000;--white:#fff;--yellow:#ffd21f;--grey:#a3a3a3;--steel:#d6d7da;--pad:clamp(14px,2.4vw,40px);--gap:clamp(5px,.9vw,14px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--black);color:var(--white);-webkit-text-size-adjust:100%}
+body{font:400 clamp(17px,1.35vw,21px)/1.55 Archivo,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,canvas{display:block;width:100%;height:auto}
+button,a{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+h1,h2,h3{font:400 10vw/1 "Sole Cut",Impact,sans-serif}
+[hidden]{display:none!important}
+.notice{background:var(--white);color:var(--black);padding:9px var(--pad);font-size:13.5px;line-height:1.35;font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--black);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);height:56px}
+.bar .me{font:400 19px/1 "Sole Cut",Impact,sans-serif;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+.bar nav a{text-decoration:none;color:var(--grey);font-size:15.5px;font-weight:500;padding:12px 0;white-space:nowrap}
+.bar nav a[aria-current]{color:var(--yellow)}
+.fit{display:block;white-space:nowrap;width:max-content;line-height:1}
+.fit+.fit{margin-top:var(--gap)}
+.plain{font-family:Archivo,Arial,sans-serif;font-weight:700;line-height:.86;letter-spacing:-.012em}
+.wide{font-stretch:125%;font-weight:800}
+.thin{font-stretch:62%;font-weight:300}
+.lines{padding:0 var(--pad)}
+.copy{max-width:60ch;color:var(--steel)}
+.copy p+p{margin-top:1.1em}
+.copy a{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--yellow);color:var(--black);font-weight:700;text-decoration:none;border-radius:0}
+.btn{white-space:nowrap}.btn.line{padding:0 18px;background:none;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+
+/* event */
+.hero{position:relative;height:calc(100svh - 116px);min-height:520px;overflow:hidden;background:var(--black)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 16%}
+.mesh::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 48%,rgba(0,0,0,.42) 54%) 0 0/3px 3px,linear-gradient(transparent 55%,#000 96%)}
+.hero .over{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--pad) var(--pad)}
+.hero .row{display:flex;justify-content:space-between;gap:12px;margin-top:var(--gap);font-weight:700;font-stretch:118%;font-size:clamp(13px,1.7vw,24px);line-height:1.2}
+.hero .sound{position:absolute;z-index:2;right:var(--pad);top:var(--pad)}
+.say{padding-top:clamp(44px,7vw,110px);padding-bottom:clamp(18px,3vw,44px)}
+.say p{max-width:30em;margin-bottom:clamp(22px,3vw,40px);font-size:clamp(20px,2.3vw,34px);line-height:1.32;font-weight:500}
+.play{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,56px);padding:0 var(--pad)}
+.plate{position:relative;touch-action:manipulation}
+.plate canvas{aspect-ratio:1;cursor:pointer;background:#111}
+.side{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.who{display:grid;gap:8px;width:100%}
+.who button{font:400 clamp(34px,10.5vw,64px)/1 "Sole Cut",Impact,sans-serif;text-align:left;color:#4b4b4b;width:max-content;max-width:100%}
+.who button[aria-pressed=true]{color:var(--yellow)}
+.rings{display:flex;flex-wrap:wrap;gap:6px 22px}
+.rings button{min-height:44px;font-weight:600;color:var(--white);border-bottom:2px solid var(--yellow)}
+.rings button[aria-pressed=false]{color:#777;border-color:transparent;text-decoration:line-through}
+.act{padding:0 var(--pad)}
+.act+.act{margin-top:clamp(70px,11vw,170px)}
+.act .in{display:grid;grid-template-columns:56fr 44fr;gap:clamp(16px,4vw,70px);align-items:end;margin-top:var(--gap)}
+.act .boot{clip-path:url(#boot);aspect-ratio:100/170;object-fit:cover;max-width:620px}
+.act:nth-of-type(even) .in{grid-template-columns:44fr 56fr}
+.act:nth-of-type(even) .boot{order:2}
+.act .in p{font-weight:700;font-stretch:118%;font-size:clamp(15px,2vw,28px);line-height:1.2;margin-bottom:18px}
+.act .in>div{padding-bottom:clamp(6px,2vw,30px)}
+.none{padding:clamp(90px,15vw,220px) var(--pad) clamp(70px,10vw,150px)}
+.none dl{display:grid;grid-template-columns:auto 1fr;gap:4px clamp(18px,5vw,90px);margin-top:clamp(26px,5vw,70px);align-items:baseline}
+.none dt{color:var(--grey);font-size:15px}
+.none dd{margin:0;font-weight:800;font-stretch:110%;line-height:1.05;font-size:clamp(25px,6.4vw,92px);letter-spacing:-.01em}
+.slab{display:block;background:var(--yellow);color:var(--black);text-decoration:none;padding:clamp(26px,4vw,60px) var(--pad)}
+.slab .plain{margin-bottom:var(--gap)}
+.flip{height:clamp(220px,38vw,560px);display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.flip div{background:url(a/yana_cold.webp) 50% 50%/100% auto;filter:grayscale(1) contrast(1.7) brightness(1.25);background-size:max(100%,700px) auto}
+.flip div:first-child{background-position:50% 18%}.flip div:last-child{background-position:50% 82%;filter:grayscale(1) contrast(2) brightness(1.1) invert(1)}
+
+/* process */
+.top{padding-top:clamp(40px,7vw,100px)}
+.part{padding:clamp(90px,14vw,210px) var(--pad) 0}
+.part>.copy,.two{margin-top:clamp(24px,3.6vw,52px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start}
+.key{display:grid;grid-template-columns:auto 1fr;gap:10px 26px;margin-top:26px}
+.key dt{font:400 26px/1.15 "Sole Cut",Impact,sans-serif;color:var(--yellow)}
+.key dd{margin:0;color:var(--steel)}
+.wrong{display:grid;gap:clamp(38px,6vw,90px);margin-top:clamp(30px,5vw,70px)}
+.wrong figcaption{margin-top:14px;color:var(--steel);max-width:44ch}
+.wrong b{display:block;color:var(--white);font-weight:800;font-stretch:118%;font-size:22px;line-height:1.15;margin-bottom:6px}
+.type input{display:block;width:100%;background:none;border:0;border-radius:0;border-bottom:3px solid var(--yellow);color:var(--white);font:400 80px/1 "Sole Cut",Impact,sans-serif;padding:14px 0 18px;text-transform:uppercase;caret-color:var(--yellow)}
+.type label{display:block;margin-bottom:6px;font-weight:600}
+.abc{font:400 40px/1 "Sole Cut",Impact,sans-serif;margin-top:clamp(34px,5vw,80px);color:var(--steel)}
+.vs,#go{width:100%;justify-content:center}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:clamp(24px,4vw,60px)}
+.gone{margin-top:clamp(50px,8vw,120px)}
+.gone h3{position:relative}
+.gone h3::after{content:"";position:absolute;left:-1%;right:-1%;top:46%;height:.085em;background:var(--yellow)}
+.gone p{margin-top:14px;color:var(--steel);max-width:52ch}
+.took{display:grid;gap:34px;margin-top:clamp(30px,5vw,70px)}
+.took h3{font-family:Archivo,Arial,sans-serif;font-weight:800;font-stretch:112%;font-size:clamp(24px,3vw,40px);line-height:1.08;margin-bottom:8px}
+.took p{color:var(--steel);max-width:46ch}
+.set{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:clamp(24px,4vw,60px)}
+.set button{display:block;width:100%}
+.end{padding-bottom:clamp(90px,13vw,190px)}
+footer{background:var(--white);color:var(--black);padding:clamp(26px,4vw,60px) var(--pad) clamp(30px,4vw,60px)}
+footer p{max-width:70ch;font-size:14.5px;margin-top:20px;font-weight:500}
+dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100dvh;margin:auto;color:#fff}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{width:auto;max-width:100vw;max-height:calc(100dvh - 60px);margin:auto}
+dialog button{display:block;width:100%;min-height:54px;font-weight:700;background:var(--yellow);color:#000}
+@media(min-width:860px){
+ .hero{height:calc(100svh - 94px)}.hero video{object-position:50% 23%}
+ .play{grid-template-columns:minmax(0,62fr) minmax(0,38fr);align-items:end}
+ .who button{font-size:clamp(40px,4.9vw,92px)}
+ .two{grid-template-columns:1fr 1fr}.two.img{grid-template-columns:5fr 6fr}
+ .wrong{grid-template-columns:5fr 3.4fr 4.2fr;align-items:end}
+ .strip{grid-template-columns:repeat(8,1fr)}
+ .took{grid-template-columns:1fr 1fr;gap:54px 70px}
+ .set{grid-template-columns:repeat(3,1fr)}
+ .act .in{grid-template-columns:38fr 62fr}.act:nth-of-type(even) .in{grid-template-columns:62fr 38fr}
+ .act:nth-of-type(even) .in>div{text-align:right}
+}
+@media(max-width:400px){.bar .me{font-size:16px}.bar nav a{font-size:14px}.bar nav{gap:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="boot" clipPathUnits="objectBoundingBox"><path transform="scale(.01 .0058824)" d="M46 1C74-2 99 20 99 52C99 76 89 90 87 112L15 112C13 92 1 76 1 50C1 22 20 3 46 1ZM16 122L87 122C89 135 90 144 84 155C78 166 64 169 51 169C37 169 25 166 19 155C14 144 14 135 16 122Z"/></clipPath></svg>
+
+<p class="notice">A concept by Graphics by Saif. This isn't a real Vantek event and there are no tickets.</p>
+<header class="bar">
+  <a class="me" href="#event">Graphics by Saif</a>
+  <nav aria-label="Pages"><a href="#event" data-v="event">Event page</a><a href="#made" data-v="made">How it was made</a></nav>
+</header>
+
+<main id="event">
+  <section class="hero mesh">
+    <video id="hv" src="a/hero.mp4" poster="a/hero.webp" muted loop playsinline autoplay preload="auto" aria-label="YANAMASTE's portrait being hammered into a steel plate, one blow per kick"></video>
+    <button class="btn sound" id="snd" aria-pressed="false">Turn sound on</button>
+    <div class="over">
+      <h1 class="fit">Yanamaste</h1>
+      <div class="row"><span>Vancouver 2027</span><span>Date TBA</span><span>Secret location</span></div>
+    </div>
+  </section>
+
+  <section class="lines say">
+    <p>YANAMASTE danced for eight years in a Georgian national ensemble. Then he found techno, where everything is sixteen steps on a loop.</p>
+    <h2 class="fit">His feet</h2>
+    <h2 class="fit">are the drums</h2>
+  </section>
+
+  <section class="play">
+    <div class="plate"><canvas id="cv" width="1000" height="1000" role="img" aria-label="A steel plate stamped with boot prints. Each print is a drum hit that glows when it plays."></canvas><button class="btn" id="go" aria-pressed="false">Play groove</button></div>
+    <div class="side">
+      <h2 class="fit" data-fit>Play the plate</h2>
+      <p class="copy">Everyone on the bill gets their own groove, stamped into their own plate. Go clockwise from the top. Tap a print to knock it out, tap again to bring it back.</p>
+      <div class="who" id="who" role="group" aria-label="Choose a groove"></div>
+      <div class="rings" id="rings" role="group" aria-label="Turn drums on or off"></div>
+    </div>
+  </section>
+
+  <section class="lines" style="padding-top:clamp(100px,16vw,230px);padding-bottom:clamp(40px,6vw,90px)">
+    <span class="fit plain thin">With three Vantek residents</span>
+  </section>
+  <div>
+  <section class="act"><h2 class="fit">Heu</h2><div class="in"><img class="boot" src="a/f_heu.webp" alt="HEU in dark glasses, hammered into steel, her hair glowing hot" loading="lazy"><div><p>Burns down the left side</p><button class="btn line" data-p="heu">See the poster</button></div></div></section>
+  <section class="act"><h2 class="fit">Pøpu</h2><div class="in"><img class="boot" src="a/f_popu.webp" alt="PØPU facing the camera, hammered into steel" loading="lazy"><div><p>Stares straight through it</p><button class="btn line" data-p="popu">See the poster</button></div></div></section>
+  <section class="act"><h2 class="fit">Fizch</h2><div class="in"><img class="boot" src="a/f_fizch.webp" alt="FIZCH looking down, hammered into steel" loading="lazy"><div><p>Hot at the sleeve, cold everywhere else</p><button class="btn line" data-p="fizch">See the poster</button></div></div></section>
+  </div>
+
+  <section class="none">
+    <h2 class="fit">No details</h2>
+    <dl><dt>Date</dt><dd>To be announced</dd><dt>Doors</dt><dd>Late</dd><dt>Where</dt><dd>Secret location</dd><dt>Tickets</dt><dd>None. It's a concept.</dd></dl>
+  </section>
+  <a class="slab" href="#made"><span class="fit plain">Every mark on this page has a reason.</span><span class="fit" style="font-family:'Sole Cut'">See how it was made</span></a>
+</main>
+
+<main id="made" hidden>
+  <section class="lines top">
+    <h1 class="fit">How it was</h1>
+    <h1 class="fit">hammered</h1>
+    <span class="fit plain thin">One made-up booking, designed all the way through</span>
+  </section>
+  <section class="part" style="padding-top:clamp(30px,5vw,70px)">
+    <div class="copy"><p>Vantek is looking for a graphic designer who can bring original concepts. I didn't want to send another black and yellow flyer back to the people who make the best ones in the city.</p><p>So I picked a headliner I'd want to see here and built the whole campaign: a teaser, a main poster, three support posters, a lineup, two loops with their own sound, a typeface, and the event page you just came from.</p></div>
+  </section>
+
+  <section class="part">
+    <h2 class="fit">16</h2>
+    <div class="two img">
+      <div class="copy"><p>A hardgroove loop is sixteen steps. YANAMASTE spent eight years in a Georgian national dance ensemble. Steps and steps. The whole campaign comes out of that.</p><p>His footwork becomes the drum pattern, hammered into a steel plate. You can read it clockwise like a drum machine, and if you programmed it you'd get a working groove. Nobody has to know that to like the poster. It's there if you look.</p>
+        <dl class="key"><dt>Full boots</dt><dd>Kick. Four on the floor, biggest and deepest.</dd><dt>Middle ring</dt><dd>Toms, bent to sound like a Georgian hand drum.</dd><dt>Inner ring</dt><dd>Dry metal ticks between the beats.</dd><dt>Small outer</dt><dd>Hats, right on the off-beat.</dd></dl></div>
+      <button data-p="teaser" aria-label="Enlarge the teaser poster"><img src="a/p_teaser.webp" alt="Teaser poster: a ring of glowing boot prints in steel over the name YANAMASTE" loading="lazy"></button>
+    </div>
+    <div class="copy" style="margin-top:clamp(30px,5vw,70px)"><p>Some prints are planted and some are only toes, with curved scrapes where a foot spun. Georgian men dance up on their toes in soft boots, so a clean row of identical soles would've been wrong.</p></div>
+  </section>
+
+  <section class="part">
+    <h2 class="fit">Three wrong</h2>
+    <h2 class="fit">answers first</h2>
+    <div class="wrong">
+      <figure><img src="a/x_dancer.webp" alt="Rejected draft: a dancer spinning under a concrete bridge" loading="lazy"><figcaption><b>The dancer under the bridge</b>Right story, borrowed clothes. White bars, yellow tickets, grain. It looked like a Vantek flyer because I'd copied one. The photo was AI-generated too, and it showed.</figcaption></figure>
+      <figure><img src="a/x_strobe.webp" alt="Rejected draft: one frame of a strobing type video, black on yellow" loading="lazy"><figcaption><b>The strobe cut</b>Loud, fast, and it could've been for anyone.</figcaption></figure>
+      <figure><img src="a/x_paper.webp" alt="Rejected draft: black footprints spiralling on white paper with blue tape lettering" loading="lazy"><figcaption><b>Paint on paper</b>The feet finally became the idea. But it belonged in a gallery, not a warehouse.</figcaption></figure>
+    </div>
+    <div class="copy"><p>Keep the feet, lose the paper. Steel was the answer to both.</p></div>
+  </section>
+
+  <section class="part type">
+    <h2 class="fit">Sole Cut</h2>
+    <div class="two">
+      <div class="copy"><p>The first version set his name in a squeezed-up free font with some wear on it. Anyone could have typed it.</p><p>So the lettering was redrawn from the boot print. Round at the toe, flat at the heel, and one gap running through every word like the arch between them. Four DJ names turned into a full alphabet, and it sets every headline on this site.</p></div>
+      <figure><img src="a/old.webp" alt="The old lettering: YANAMASTE in a distressed condensed sans" loading="lazy"><figcaption style="color:var(--grey);margin-top:10px;font-size:15px">Before</figcaption></figure>
+    </div>
+    <div style="margin-top:clamp(40px,6vw,90px)"><label for="try">Type your own name</label><input id="try" value="Vancouver" maxlength="14" autocomplete="off" spellcheck="false"></div>
+    <div class="abc" aria-hidden="true"><span class="fit">ABCDEFGHIJKLM</span><span class="fit">NOPQRSTUVWXYZØ</span><span class="fit">0123456789</span></div>
+  </section>
+
+  <section class="part">
+    <h2 class="fit">Hit last,</h2>
+    <h2 class="fit">still hot</h2>
+    <div class="two img">
+      <div><video data-v src="a/main.mp4" poster="a/p_main.webp" muted loop playsinline preload="metadata" aria-label="Main poster loop"></video><button class="btn vs" aria-pressed="false">Turn sound on</button></div>
+      <div class="copy"><p>Hammered metal portraits are a Georgian tradition. <a href="https://art.gov.ge/en/?p=13036" target="_blank" rel="noopener">Irakli Ochiauri</a> brought it back in the 1950s after it had died out. So the teaser shows his feet hitting the steel, and the main poster shows the steel hitting back with his face.</p><p>In the loop, eight kicks are eight blows. They start on his cold side and work across, and the last two land on the half that's still red. It's red because it was hit last and hasn't cooled.</p><p>After that it stops following the beat and just smoulders, like the end of a cigarette. Everything around him moves. He doesn't.</p></div>
+    </div>
+    <div class="strip" role="img" aria-label="The eight blows in order, from his shoulder to the burning half of his face"><img src="a/h0.webp" alt=""><img src="a/h1.webp" alt=""><img src="a/h2.webp" alt=""><img src="a/h3.webp" alt=""><img src="a/h4.webp" alt=""><img src="a/h5.webp" alt=""><img src="a/h6.webp" alt=""><img src="a/h7.webp" alt=""></div>
+  </section>
+
+  <section class="part">
+    <span class="fit plain thin">Most of the work was taking things out</span>
+    <div class="gone"><h3 class="fit" data-w=".62">Sparks</h3><p>Every blow threw a burst of them. They looked fake straight away.</p></div>
+    <div class="gone"><h3 class="fit" data-w=".92">Anvil hit</h3><p>A metal clang on each blow. The kick was already the hammer.</p></div>
+    <div class="gone"><h3 class="fit" data-w=".78">Pulsing glow</h3><p>His red side used to flare on every beat. Hot metal doesn't know there's a beat.</p></div>
+    <div class="gone"><h3 class="fit" data-w=".5">3D name</h3><p>The letters jumped around one by one. It was clever and you couldn't read it. Now the plate pushes in while the name pulls back, and that's enough.</p></div>
+  </section>
+
+  <section class="part">
+    <h2 class="fit">The loop</h2>
+    <div class="two img"><div><video data-v src="a/teaser.mp4" poster="a/p_teaser.webp" muted loop playsinline preload="metadata" aria-label="Teaser loop"></video><button class="btn vs" aria-pressed="false">Turn sound on</button></div>
+    <div class="copy"><p>The teaser plays its own pattern. Each print lights up when its drum hits, then cools. It starts with the kick and adds a ring at a time.</p><p>The sound was made from the same sixteen steps at 147 BPM: a round kick, a rubbery bass that ducks under it, toms that bend like a hand drum, and a short line that runs in threes against the fours. No one else's track is in it.</p></div></div>
+  </section>
+
+  <section class="part">
+    <span class="fit plain wide">What I took from vantek.group</span>
+    <div class="took">
+      <div><h3>One line as wide as the screen</h3><p>Their slogan runs edge to edge with small type under it. Here every big line is fitted to the window, so the sizes jump by themselves.</p></div>
+      <div><h3>Footage behind a mesh</h3><p>Their home page is one black and white film seen through a fine screen. The event page opens the same way, with the portrait being made.</p></div>
+      <div><h3>Pictures cut into shapes</h3><p>They use an eye and circles. The support acts here are cropped into a boot print.</p></div>
+      <div><h3>Black, then a hard flip</h3><p>Their black pages end on a white slab, and photos turn negative halfway down. Same move at the bottom of this one.</p></div>
+    </div>
+  </section>
+
+  <section class="part end">
+    <h2 class="fit">The set</h2>
+    <div class="set">
+      <button data-p="teaser" aria-label="Enlarge teaser poster"><img src="a/p_teaser.webp" alt="Teaser poster: 16 steps" loading="lazy"></button>
+      <button data-p="main" aria-label="Enlarge main poster"><img src="a/p_main.webp" alt="Main poster: YANAMASTE" loading="lazy"></button>
+      <button data-p="lineup" aria-label="Enlarge lineup poster"><img src="a/p_lineup.webp" alt="Lineup poster: YANAMASTE with HEU, PØPU and FIZCH" loading="lazy"></button>
+      <button data-p="heu" aria-label="Enlarge HEU poster"><img src="a/p_heu.webp" alt="Support poster: HEU" loading="lazy"></button>
+      <button data-p="popu" aria-label="Enlarge PØPU poster"><img src="a/p_popu.webp" alt="Support poster: PØPU" loading="lazy"></button>
+      <button data-p="fizch" aria-label="Enlarge FIZCH poster"><img src="a/p_fizch.webp" alt="Support poster: FIZCH" loading="lazy"></button>
+    </div>
+    <div class="two">
+      <div class="copy"><p><strong>How it was made, honestly.</strong> I directed it and Claude, an AI assistant, wrote the code that renders the steel, the lettering, the sound and this site. The concept came out of that back and forth, and every cut above was a call I made looking at a version that wasn't good enough.</p></div>
+      <div class="copy"><p>The portraits are real photos of the artists, treated, not generated. They belong to the artists and their photographers. YANAMASTE's was only 440 pixels wide, so it was enlarged with an AI upscaler.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="flip" aria-hidden="true"><div></div><div></div></div>
+<footer>
+  <span class="fit" style="font-family:'Sole Cut'">Graphics by Saif</span>
+  <p>A portfolio concept. Not made for, approved by or connected to Vantek, YANAMASTE, HEU, PØPU or FIZCH. Nothing here is for sale.</p>
+</footer>
+<dialog id="dlg" aria-label="Poster"><img alt=""><button>Close</button></dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const A=p=>(window.ASSET&&ASSET[p])||p;
+const PLATES={"yana":[{"v":"kick","s":0,"d":"M367 73L357 88L357 103L363 116L372 127L389 133L414 138L443 137L452 131L454 124L454 76L450 67L436 62L406 61L378 65ZM644 72L637 61L630 55L613 47L600 44L553 44L500 58L494 62L492 70L493 135L501 142L547 149L568 148L606 138L629 123L638 112L646 93L646 80Z"},{"v":"kick","s":4,"d":"M865 495L859 498L856 505L853 561L854 572L866 607L878 625L892 638L915 646L928 645L945 636L951 630L961 600L958 550L940 499L935 493L926 490ZM880 359L862 372L857 384L853 413L854 432L857 450L861 455L866 456L923 452L926 449L929 442L929 406L923 377L915 367L901 359Z"},{"v":"kick","s":8,"d":"M548 864L546 871L546 919L548 926L554 931L577 935L618 931L630 926L642 910L644 905L643 889L631 871L624 866L586 858L557 859ZM506 861L502 856L456 849L431 850L394 860L371 875L362 886L354 905L354 919L357 927L364 938L371 944L388 951L401 954L447 954L500 939L506 934L509 928L508 868Z"},{"v":"kick","s":12,"d":"M134 543L80 542L73 544L68 549L65 568L65 590L69 615L73 625L89 637L94 639L110 638L125 629L133 619L141 581L138 547ZM74 352L63 359L57 366L49 383L46 396L47 443L61 495L65 501L74 504L138 502L142 500L145 492L151 449L151 427L140 389L128 370L116 358L96 350L82 350Z"},{"v":"tom","s":2,"d":"M703 227L690 234L679 247L670 271L669 289L677 302L689 313L701 319L712 319L720 312L732 292L736 273L736 255L734 244L728 233L717 227Z"},{"v":"tom","s":3,"d":"M710 381L684 381L663 391L655 406L657 421L666 429L674 431L695 430L713 425L717 421L717 408L713 387ZM731 375L731 387L736 416L741 422L770 425L802 422L819 413L827 401L828 386L824 378L818 371L801 363L766 361L740 369Z"},{"v":"tom","s":6,"d":"M692 692L684 679L671 665L664 662L642 663L623 669L609 679L601 691L601 709L607 718L622 725L637 728L663 725L678 719L690 711L693 706Z"},{"v":"tom","s":10,"d":"M306 671L293 673L275 692L263 718L262 748L269 761L275 766L296 767L311 758L326 737L337 707L337 692ZM364 614L343 614L333 620L323 631L316 642L317 657L339 673L354 673L367 658L374 641L373 624L369 618Z"},{"v":"tom","s":11,"d":"M170 580L167 588L167 602L172 612L183 621L198 627L217 631L244 628L254 623L255 607L253 595L246 577L239 571L220 566L193 567L178 572Z"},{"v":"tom","s":14,"d":"M281 332L275 336L270 348L267 379L277 394L298 394L304 390L314 374L319 359L319 346L315 342L293 332ZM353 235L338 234L327 236L308 250L294 273L288 299L288 309L290 313L323 326L334 326L338 322L356 297L366 272L364 247Z"},{"v":"rim","s":1,"d":"M612 310L603 306L586 307L569 316L560 325L557 332L557 345L562 362L567 368L584 368L597 361L609 349L617 332L617 318Z"},{"v":"rim","s":5,"d":"M582 561L581 577L589 586L616 588L624 586L628 583L625 556L621 550L601 550L587 555ZM706 538L692 531L676 531L662 533L639 544L637 547L637 558L641 581L646 584L672 584L694 576L703 568L708 560L709 546Z"},{"v":"rim","s":7,"d":"M576 647L556 648L546 651L537 660L534 673L535 693L539 706L547 713L566 713L573 708L580 697L583 685L584 668L581 651Z"},{"v":"rim","s":9,"d":"M424 646L421 651L422 669L424 678L433 694L449 705L463 706L470 703L476 694L477 675L473 659L467 649L455 643L435 643Z"},{"v":"rim","s":13,"d":"M373 444L355 458L355 471L361 480L371 490L375 492L394 490L399 481L397 463L385 445ZM307 388L301 398L301 411L304 421L315 436L338 451L349 450L368 436L369 421L355 400L341 390L329 386L317 385Z"},{"v":"rim","s":15,"d":"M404 292L399 295L395 303L394 318L397 332L404 346L415 357L421 360L431 359L438 353L448 338L449 323L446 315L437 301L428 294L417 291Z"},{"v":"ghost","s":2,"d":"M793 192L787 201L782 217L782 230L785 238L797 249L814 257L831 257L840 253L844 246L844 230L837 212L818 196L806 192Z"},{"v":"ghost","s":6,"d":"M788 770L783 768L774 768L749 775L733 784L727 791L723 799L723 809L725 819L734 825L744 827L763 826L783 819L800 803L800 791ZM846 747L838 743L826 742L812 747L800 756L800 769L812 788L822 789L830 786L846 772L848 767L848 750Z"},{"v":"ghost","s":10,"d":"M232 778L222 798L222 806L225 810L233 815L250 820L260 820L272 813L273 795L268 788L247 776L237 775ZM155 736L150 741L150 758L159 777L177 791L198 798L209 797L222 774L221 760L201 741L185 733L162 732Z"},{"v":"ghost","s":14,"d":"M274 178L265 174L244 173L225 179L206 195L207 210L226 227L243 229L251 227L269 216L277 205L279 186Z"}],"heu":[{"v":"kick","s":0,"d":"M367 73L357 88L357 103L363 116L372 127L389 133L414 138L443 137L452 131L454 124L454 76L450 67L436 62L406 61L378 65ZM644 72L637 61L630 55L613 47L600 44L553 44L500 58L494 62L492 70L493 135L501 142L547 149L568 148L606 138L629 123L638 112L646 93L646 80Z"},{"v":"kick","s":4,"d":"M865 495L859 498L856 505L853 561L854 572L866 607L878 625L892 638L915 646L928 645L945 636L951 630L961 600L958 550L940 499L935 493L926 490ZM880 359L862 372L857 384L853 413L854 432L857 450L861 455L866 456L923 452L926 449L929 442L929 406L923 377L915 367L901 359Z"},{"v":"kick","s":8,"d":"M548 864L546 871L546 919L548 926L554 931L577 935L618 931L630 926L642 910L644 905L643 889L631 871L624 866L586 858L557 859ZM506 861L502 856L456 849L431 850L394 860L371 875L362 886L354 905L354 919L357 927L364 938L371 944L388 951L401 954L447 954L500 939L506 934L509 928L508 868Z"},{"v":"kick","s":12,"d":"M134 543L80 542L73 544L68 549L65 568L65 590L69 615L73 625L89 637L94 639L110 638L125 629L133 619L141 581L138 547ZM74 352L63 359L57 366L49 383L46 396L47 443L61 495L65 501L74 504L138 502L142 500L145 492L151 449L151 427L140 389L128 370L116 358L96 350L82 350Z"},{"v":"tom","s":3,"d":"M757 380L749 388L738 408L737 427L740 436L750 449L769 464L780 467L794 467L800 464L807 456L810 444L809 427L805 415L795 398L781 386L770 380Z"},{"v":"tom","s":6,"d":"M694 670L664 691L663 703L675 737L693 759L705 766L727 764L734 758L739 748L739 721L728 693L709 672ZM636 613L629 622L626 638L634 656L646 671L651 673L660 673L684 656L685 641L678 631L665 617L658 613Z"},{"v":"tom","s":9,"d":"M399 714L394 712L357 713L328 726L314 744L312 765L315 771L324 779L334 782L349 782L375 777L401 764L406 759L406 746ZM419 712L419 723L424 746L428 752L450 752L469 747L475 743L481 732L481 717L469 705L437 704L424 707Z"},{"v":"tom","s":14,"d":"M382 265L374 260L362 258L343 258L323 264L312 271L300 282L297 287L298 299L312 316L325 325L341 327L356 323L377 309L387 296L388 290L388 274Z"},{"v":"rim","s":1,"d":"M547 369L544 373L543 382L546 405L548 409L555 413L568 414L575 409L579 404L581 392L580 369L575 367ZM544 284L535 292L531 307L532 329L539 351L545 356L576 355L580 352L582 332L582 316L577 300L564 287L557 284Z"},{"v":"rim","s":2,"d":"M669 352L663 348L651 344L622 347L604 358L603 371L607 381L619 393L627 395L646 394L661 387L671 378L673 360Z"},{"v":"rim","s":5,"d":"M644 567L644 580L649 584L665 588L682 588L694 586L707 578L712 570L713 557L708 547L698 541L684 539L665 539L657 542L652 547Z"},{"v":"rim","s":7,"d":"M578 639L575 657L575 669L577 672L587 674L609 673L615 671L620 666L623 652L616 641L600 636L585 636ZM495 629L493 643L495 650L508 663L531 671L557 671L561 669L565 646L565 634L562 630L538 620L521 619L503 621Z"},{"v":"rim","s":10,"d":"M400 618L389 614L369 613L362 614L356 619L350 628L344 647L345 664L350 671L355 675L370 675L379 671L388 663L400 644L402 633L402 622Z"},{"v":"rim","s":11,"d":"M290 541L288 546L289 561L292 566L302 575L323 581L343 581L354 576L354 552L349 540L344 536L331 531L307 531L299 534Z"},{"v":"rim","s":13,"d":"M373 424L369 444L371 457L382 461L409 460L415 454L417 440L409 428L391 422L375 422ZM287 428L286 440L288 448L300 457L330 460L353 457L357 453L360 420L354 415L335 410L308 412L296 418Z"},{"v":"ghost","s":2,"d":"M791 193L787 207L787 227L794 238L803 244L822 250L841 249L850 243L852 234L852 223L848 214L841 205L827 195L818 191L797 189Z"},{"v":"ghost","s":6,"d":"M788 768L783 764L755 766L731 775L723 782L719 789L720 808L727 816L742 820L763 819L780 813L797 801L797 790ZM848 751L838 745L829 745L816 748L802 756L800 760L800 770L809 790L822 791L829 788L846 777L850 767L850 755Z"},{"v":"ghost","s":10,"d":"M157 745L153 753L153 768L162 786L175 796L194 804L209 802L213 797L216 783L217 767L213 757L202 749L186 742L167 741Z"},{"v":"ghost","s":14,"d":"M275 178L269 172L260 169L228 169L206 181L205 184L205 196L211 207L222 219L228 221L250 219L267 212L276 203L279 186Z"}],"popu":[{"v":"kick","s":0,"d":"M367 73L357 88L357 103L363 116L372 127L389 133L414 138L443 137L452 131L454 124L454 76L450 67L436 62L406 61L378 65ZM644 72L637 61L630 55L613 47L600 44L553 44L500 58L494 62L492 70L493 135L501 142L547 149L568 148L606 138L629 123L638 112L646 93L646 80Z"},{"v":"kick","s":4,"d":"M865 495L859 498L856 505L853 561L854 572L866 607L878 625L892 638L915 646L928 645L945 636L951 630L961 600L958 550L940 499L935 493L926 490ZM880 359L862 372L857 384L853 413L854 432L857 450L861 455L866 456L923 452L926 449L929 442L929 406L923 377L915 367L901 359Z"},{"v":"kick","s":8,"d":"M548 864L546 871L546 919L548 926L554 931L577 935L618 931L630 926L642 910L644 905L643 889L631 871L624 866L586 858L557 859ZM506 861L502 856L456 849L431 850L394 860L371 875L362 886L354 905L354 919L357 927L364 938L371 944L388 951L401 954L447 954L500 939L506 934L509 928L508 868Z"},{"v":"kick","s":12,"d":"M134 543L80 542L73 544L68 549L65 568L65 590L69 615L73 625L89 637L94 639L110 638L125 629L133 619L141 581L138 547ZM74 352L63 359L57 366L49 383L46 396L47 443L61 495L65 501L74 504L138 502L142 500L145 492L151 449L151 427L140 389L128 370L116 358L96 350L82 350Z"},{"v":"tom","s":2,"d":"M684 289L677 323L677 334L683 338L713 348L741 347L763 339L773 328L775 313L772 303L767 297L754 289L728 284L692 286ZM604 287L602 302L607 313L611 317L633 326L653 328L658 325L664 298L664 288L661 283L642 277L614 278Z"},{"v":"tom","s":5,"d":"M729 580L717 581L697 600L684 625L681 634L681 657L686 667L693 674L714 675L728 669L746 648L758 619L759 605L757 600ZM792 528L772 526L764 529L749 542L741 553L741 568L764 586L778 585L792 571L800 554L800 540L796 531Z"},{"v":"tom","s":7,"d":"M620 729L606 743L598 757L597 775L600 784L614 803L625 812L635 817L656 816L662 812L668 800L668 777L664 762L656 746L641 732L634 728Z"},{"v":"tom","s":10,"d":"M305 669L290 668L274 674L264 681L250 694L244 704L240 718L241 735L247 745L260 750L282 747L301 737L314 724L318 712L317 694L312 679Z"},{"v":"tom","s":13,"d":"M256 371L247 368L217 369L206 371L187 380L175 390L170 398L168 419L171 425L181 434L192 437L206 437L228 434L258 420L262 414L262 403ZM277 369L280 402L285 410L308 410L327 405L333 401L338 392L338 375L326 364L295 362L282 365Z"},{"v":"tom","s":15,"d":"M310 237L309 252L314 261L319 266L337 269L363 268L368 265L370 229L367 223L342 221L323 225L317 228ZM390 224L388 265L392 272L426 282L452 282L472 277L481 264L483 252L478 239L475 235L460 224L432 217L399 219Z"},{"v":"rim","s":3,"d":"M652 416L631 435L631 444L643 469L656 483L667 488L683 487L689 481L692 473L692 456L690 447L682 432L663 416ZM605 379L600 386L600 401L608 414L616 422L630 422L646 407L646 398L632 382L625 377Z"},{"v":"rim","s":6,"d":"M623 601L609 610L601 618L600 623L600 643L608 661L614 667L623 671L638 671L645 665L650 655L650 635L649 624L638 604L634 601Z"},{"v":"rim","s":9,"d":"M420 647L417 653L418 674L427 696L434 703L443 708L458 709L463 706L468 701L471 691L470 674L463 653L458 648L449 645L426 645Z"},{"v":"rim","s":11,"d":"M334 583L332 586L332 602L338 619L349 627L362 626L370 619L371 593L368 583L365 581L354 580ZM356 499L341 497L334 500L327 506L323 516L320 545L329 570L360 568L366 565L370 543L369 518L365 508Z"},{"v":"rim","s":14,"d":"M323 363L320 370L320 382L325 394L332 400L356 410L375 410L382 406L384 380L382 372L376 364L364 359L350 356L332 357Z"},{"v":"ghost","s":2,"d":"M786 191L781 216L781 226L786 231L804 241L824 245L838 245L846 243L855 234L856 222L855 213L842 199L819 189L791 188ZM723 190L721 204L727 215L747 221L766 220L772 198L772 188L770 185L755 181L733 182Z"},{"v":"ghost","s":6,"d":"M723 787L722 799L726 807L731 812L744 818L770 819L789 813L795 807L796 795L792 785L785 773L777 768L756 767L740 771L730 776Z"},{"v":"ghost","s":10,"d":"M235 781L224 798L224 811L233 818L250 825L261 825L271 820L274 812L274 802L271 794L262 787L249 779L238 779ZM160 733L156 739L156 755L162 773L179 789L198 798L211 797L227 773L227 764L225 759L210 743L192 731L170 729Z"},{"v":"ghost","s":14,"d":"M210 191L209 206L212 215L220 229L227 233L246 234L264 231L274 226L281 215L282 202L280 196L273 189L261 184L234 182L218 186Z"}],"fizch":[{"v":"kick","s":0,"d":"M367 73L357 88L357 103L363 116L372 127L389 133L414 138L443 137L452 131L454 124L454 76L450 67L436 62L406 61L378 65ZM644 72L637 61L630 55L613 47L600 44L553 44L500 58L494 62L492 70L493 135L501 142L547 149L568 148L606 138L629 123L638 112L646 93L646 80Z"},{"v":"kick","s":4,"d":"M865 495L859 498L856 505L853 561L854 572L866 607L878 625L892 638L915 646L928 645L945 636L951 630L961 600L958 550L940 499L935 493L926 490ZM880 359L862 372L857 384L853 413L854 432L857 450L861 455L866 456L923 452L926 449L929 442L929 406L923 377L915 367L901 359Z"},{"v":"kick","s":8,"d":"M548 864L546 871L546 919L548 926L554 931L577 935L618 931L630 926L642 910L644 905L643 889L631 871L624 866L586 858L557 859ZM506 861L502 856L456 849L431 850L394 860L371 875L362 886L354 905L354 919L357 927L364 938L371 944L388 951L401 954L447 954L500 939L506 934L509 928L508 868Z"},{"v":"kick","s":12,"d":"M134 543L80 542L73 544L68 549L65 568L65 590L69 615L73 625L89 637L94 639L110 638L125 629L133 619L141 581L138 547ZM74 352L63 359L57 366L49 383L46 396L47 443L61 495L65 501L74 504L138 502L142 500L145 492L151 449L151 427L140 389L128 370L116 358L96 350L82 350Z"},{"v":"tom","s":1,"d":"M628 276L617 275L594 279L587 284L588 312L594 331L603 336L620 338L633 325L635 294L631 280ZM574 169L563 179L560 190L560 204L563 226L576 256L581 261L594 262L625 256L629 248L628 214L618 188L609 176L599 169L591 167Z"},{"v":"tom","s":3,"d":"M738 371L737 385L740 398L749 415L756 421L772 425L803 422L817 416L825 406L827 401L826 385L817 372L806 366L787 361L765 360L747 364Z"},{"v":"tom","s":6,"d":"M711 686L697 683L676 684L664 687L656 694L649 710L646 740L648 752L652 760L658 765L665 767L683 766L692 760L703 748L714 723L715 695Z"},{"v":"tom","s":9,"d":"M389 726L378 727L359 747L348 775L348 805L354 817L360 821L380 823L395 815L411 793L422 759L420 745ZM449 669L426 669L418 674L406 686L400 697L400 712L423 728L434 729L439 726L450 712L458 695L457 681L454 673Z"},{"v":"tom","s":11,"d":"M274 601L248 584L235 583L230 586L209 606L194 629L192 641L192 656L197 667L206 672L223 673L234 669L247 662L267 641L277 614L277 607ZM297 523L276 525L262 539L255 555L256 570L280 585L290 586L295 582L304 569L310 553L310 538L305 527Z"},{"v":"tom","s":14,"d":"M279 292L275 290L257 291L233 302L230 306L225 317L227 332L233 339L242 342L266 341L284 334L287 330L287 319ZM299 281L298 293L306 322L312 329L351 329L372 325L388 316L393 310L395 302L396 287L392 280L385 273L367 266L334 265L306 275Z"},{"v":"rim","s":2,"d":"M611 362L601 385L601 394L623 412L642 420L660 419L670 412L671 391L660 375L650 367L627 359L614 359ZM552 349L551 363L556 373L576 383L588 383L592 381L600 363L599 350L589 345L574 342L562 343Z"},{"v":"rim","s":5,"d":"M638 563L638 580L650 594L662 601L672 604L690 605L699 601L702 597L704 591L702 574L695 563L681 551L675 549L658 550Z"},{"v":"rim","s":7,"d":"M566 631L545 649L545 660L552 678L568 700L578 704L596 702L601 696L604 687L604 669L598 652L579 632ZM521 592L516 600L516 613L523 626L531 635L544 636L562 623L561 609L545 592L536 590Z"},{"v":"rim","s":10,"d":"M395 619L387 605L379 598L373 595L359 595L340 601L330 609L325 618L325 631L329 639L339 644L349 646L370 645L380 642L393 634L395 630Z"},{"v":"rim","s":13,"d":"M328 378L321 385L319 396L320 419L325 433L338 440L367 440L370 434L371 413L362 389L353 380L347 377Z"},{"v":"rim","s":15,"d":"M422 369L419 390L424 407L434 414L448 413L454 408L456 400L457 382L456 371L445 368ZM439 284L428 292L419 306L416 321L419 353L423 356L455 356L460 351L466 331L466 302L459 288L451 284Z"},{"v":"ghost","s":2,"d":"M791 193L782 218L782 228L784 232L807 246L825 251L845 250L854 244L857 237L856 221L844 205L824 194L806 192ZM726 188L725 202L730 213L749 221L765 222L769 219L775 200L774 186L759 181L738 181Z"},{"v":"ghost","s":6,"d":"M721 775L719 791L721 796L728 803L738 808L769 811L794 804L797 800L794 767L788 761L769 759L745 760L731 764ZM855 762L848 756L843 755L824 755L810 759L807 762L807 773L811 794L814 796L831 795L850 788L856 776Z"},{"v":"ghost","s":10,"d":"M236 784L225 801L224 812L226 816L237 823L251 828L263 828L271 824L274 820L275 805L271 797L251 783L239 782ZM163 735L158 742L157 757L164 776L180 791L199 800L212 800L227 778L228 768L226 763L210 744L194 734L172 731Z"},{"v":"ghost","s":14,"d":"M190 203L173 204L154 215L150 226L150 240L159 246L169 247L183 245L199 236L199 225ZM281 190L275 182L260 177L229 179L205 192L204 205L215 230L252 229L271 221L279 214L282 206Z"}]};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// every .fit line is sized to its box, so short lines shout and long ones whisper
+function fit(){
+  $$('.fit').forEach(e=>{const p=e.parentElement;if(!p.offsetParent&&p.tagName!=='FOOTER')return;const c=getComputedStyle(p),w=(p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))*(+e.dataset.w||1);if(w<=0)return;e.style.fontSize='100px';e.style.fontSize=100*w/e.getBoundingClientRect().width*.998+'px'});
+  const t=$('#try');if(t.offsetParent){const m=document.createElement('span');m.style.cssText='font:100px "Sole Cut";white-space:pre;position:absolute;visibility:hidden';m.textContent=t.value||'A';document.body.append(m);t.style.fontSize=Math.min(innerHeight*.5,100*t.clientWidth/m.getBoundingClientRect().width*.985)+'px';m.remove()}
+}
+let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fit()}});$('#try').addEventListener('input',fit);
+document.fonts.load('20px "Sole Cut"').then(fit);document.fonts.ready.then(fit);
+// pages
+function route(first){
+  const made=location.hash==='#made';$('#event').hidden=made;$('#made').hidden=!made;
+  $$('.bar nav a').forEach(a=>a.dataset.v===(made?'made':'event')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=made?'How it was made, Graphics by Saif':'YANAMASTE, a concept by Graphics by Saif';
+  if(made){stop();hv.pause()}else if(!still)hv.play().catch(()=>{});
+  $$('video[data-v]').forEach(v=>{v.pause();v.hush()});if(first!==true)scrollTo(0,0);fit();
+}
+const hv=$('#hv');if(still){hv.autoplay=false;hv.pause()}
+$('#snd').onclick=()=>{hv.muted=!hv.muted;if(!hv.muted){stop();hv.play()}$('#snd').textContent=hv.muted?'Turn sound on':'Turn sound off';$('#snd').setAttribute('aria-pressed',!hv.muted)};
+const quiet=()=>{if(!hv.muted)$('#snd').click()};
+new IntersectionObserver(([e])=>{if(!e.isIntersecting)quiet()}).observe(hv);
+// loops play silently while you can see them
+$$('video[data-v]').forEach(v=>{const b=v.nextElementSibling,set=m=>{v.muted=m;b.textContent=m?'Turn sound on':'Turn sound off';b.setAttribute('aria-pressed',!m)};
+  b.onclick=()=>{const m=!v.muted;$$('video[data-v]').forEach(o=>o!==v&&o.hush());set(m);if(!m){v.currentTime=0;v.play()}};v.hush=()=>set(true);
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!still)v.play().catch(()=>{})}else{v.pause();set(true)}},{threshold:.15}).observe(v)});
+// posters
+const dlg=$('#dlg');$$('[data-p]').forEach(b=>b.onclick=()=>{const i=$('img',dlg);i.src=A('a/p_'+b.dataset.p+'.webp');i.alt=b.dataset.p.toUpperCase()+' poster';dlg.showModal()});
+dlg.onclick=()=>dlg.close();
+// the plate
+const cv=$('#cv'),cx=cv.getContext('2d'),NAMES={yana:'Yanamaste',heu:'Heu',popu:'Pøpu',fizch:'Fizch'},RING={kick:'Kick',tom:'Toms',rim:'Metal',ghost:'Hats'};
+let cur='yana',P={},ring={kick:1,tom:1,rim:1,ghost:1},ac,buf={},timer,step=0,next=0,queue=[],playing=false,raf=0;
+const BPM=147,T=60/BPM/4;
+function img(src){return new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=A(src)})}
+async function load(n){
+  if(P[n])return P[n];const[cold,hot]=await Promise.all([img(`a/${n}_cold.webp`),img(`a/${n}_hot.webp`)]);
+  const hits=PLATES[n].map(h=>{const p=new Path2D(h.d),q=h.d.match(/-?\d+/g).map(Number);let a=1e4,b=1e4,c=0,d=0;for(let i=0;i<q.length;i+=2){a=Math.min(a,q[i]);c=Math.max(c,q[i]);b=Math.min(b,q[i+1]);d=Math.max(d,q[i+1])}
+    const m=h.v==='kick'?44:20;a=Math.max(0,a-m);b=Math.max(0,b-m);c=Math.min(1000,c+m);d=Math.min(1000,d+m);const s=document.createElement('canvas');s.width=c-a;s.height=d-b;const g=s.getContext('2d');g.translate(-a,-b);g.shadowColor='#fff';g.shadowBlur=m;g.fill(p);g.shadowBlur=m/3;g.fill(p);g.globalCompositeOperation='source-in';g.shadowBlur=0;g.drawImage(hot,0,0,1000,1000);
+    const e=document.createElement('canvas');e.width=s.width;e.height=s.height;const k=e.getContext('2d');k.drawImage(s,0,0);k.globalCompositeOperation='multiply';k.fillStyle='#e0260a';k.fillRect(0,0,e.width,e.height);k.globalCompositeOperation='destination-in';k.drawImage(s,0,0);
+    return{...h,p,spr:s,red:e,x:a,y:b,mx:(a+c)/2,my:(b+d)/2,heat:0,on:true}});
+  return P[n]={cold,hits};
+}
+function draw(){const L=P[cur];if(!L)return;cx.globalAlpha=1;cx.drawImage(L.cold,0,0,1000,1000);for(const h of L.hits){const live=h.on&&ring[h.v];if(!live){cx.globalAlpha=.72;cx.fillStyle='#000';cx.fill(h.p)}if(h.heat>.015){cx.globalAlpha=Math.min(1,h.heat*2.1);cx.drawImage(h.red,h.x,h.y);if(h.heat>.3){cx.globalAlpha=Math.min(1,(h.heat-.3)/.55);cx.drawImage(h.spr,h.x,h.y)}}}cx.globalAlpha=1}
+function rest(){const L=P[cur];L.hits.forEach(h=>h.heat=h.on&&ring[h.v]?Math.max(.12,1-((16-h.s)%16)*.075):0);draw()}
+async function pick(n){cur=n;$$('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));await load(n);if(!playing)rest()}
+Object.keys(NAMES).forEach(n=>{const b=document.createElement('button');b.textContent=NAMES[n];b.dataset.n=n;b.onclick=()=>pick(n);$('#who').append(b)});
+Object.keys(RING).forEach(v=>{const b=document.createElement('button');b.textContent=RING[v];b.setAttribute('aria-pressed',true);b.onclick=()=>{ring[v]^=1;b.setAttribute('aria-pressed',!!ring[v]);playing||rest()};$('#rings').append(b)});
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,y=(e.clientY-r.top)/r.height*1000,L=P[cur];if(!L)return;let h=L.hits.find(h=>cx.isPointInPath(h.p,x,y));if(!h){let d=55;L.hits.forEach(k=>{const q=Math.hypot(k.mx-x,k.my-y);if(q<d){d=q;h=k}})}if(!h)return;h.on=!h.on;if(playing){if(!h.on)h.heat=0}else rest()};
+async function audio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();await Promise.all(['kick','tom','rim','hat','bass'].map(async n=>{const b=await(await fetch(A(`a/${n}.wav`))).arrayBuffer();buf[n]=await new Promise((r,j)=>ac.decodeAudioData(b,r,j))}));const c=ac.createDynamicsCompressor();c.threshold.value=-9;c.ratio.value=6;c.connect(ac.destination);ac.out=c}if(ac.state!=='running')await ac.resume()}
+function hit(n,t,g,r=1,pan=0){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=buf[n];s.playbackRate.value=r;v.gain.value=g;s.connect(v);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;v.connect(p);p.connect(ac.out)}else v.connect(ac.out);s.start(t)}
+const TOM={1:1.31,2:1.12,3:.89,5:1.0,6:1.33,7:.84,9:1.19,10:1.12,11:.75,13:1.26,14:1.5,15:.94},BASS={1:.35,2:1,3:.62,5:.35,6:1,7:.55,9:.35,10:1,11:.62,13:.4,14:1,15:.7};
+function tick(){if(!P[cur])return;while(next<ac.currentTime+.12){const s=step%16,t=next+(s%2?.0065:0);queue.push([t,s]);for(const h of P[cur].hits){if(h.s!==s||!h.on||!ring[h.v])continue;if(h.v==='kick')hit('kick',t,.95);if(h.v==='tom')hit('tom',t,.5,TOM[s]||1,s%2?.25:-.25);if(h.v==='rim')hit('rim',t,.2,[.85,1.15,1][s%3],s%4===1?.45:-.45);if(h.v==='ghost')hit('hat',t,.3)}if(ring.kick&&BASS[s])hit('bass',t,.42*BASS[s],{7:2,11:1.19,15:.89}[s]||1);step++;next+=T}}
+let last=0;function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1e3);last=now;const L=P[cur];if(!L)return;L.hits.forEach(h=>h.heat*=Math.exp(-dt/(h.v==='kick'?.6:.5)));while(queue.length&&queue[0][0]<=ac.currentTime){const s=queue.shift()[1];L.hits.forEach(h=>{if(h.s===s&&h.on&&ring[h.v])h.heat=1.15})}draw()}
+async function start(){quiet();$('#go').textContent='Stop';$('#go').setAttribute('aria-pressed',true);playing=true;await audio();await load(cur);if(!playing)return;step=0;queue=[];next=ac.currentTime+.06;P[cur].hits.forEach(h=>h.heat=0);timer=setInterval(tick,25);tick();last=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){if(!playing)return;playing=false;clearInterval(timer);cancelAnimationFrame(raf);$('#go').textContent='Play groove';$('#go').setAttribute('aria-pressed',false);P[cur]&&rest()}
+$('#go').onclick=()=>playing?stop():start();document.addEventListener('visibilitychange',()=>document.hidden&&(stop(),quiet()));
+addEventListener('hashchange',route);pick('yana');route(true);
+</script>
+</body>
+</html>
